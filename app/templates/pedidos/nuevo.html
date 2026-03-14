@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Pedido – PizzaApp{% endblock %}
+
+{% block content %}
+<div class="row mt-3 g-3">
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COLUMNA IZQUIERDA  (formulario + tabla)
+  ══════════════════════════════════════════════════════════════════════ -->
+  <div class="col-lg-8">
+
+    <!-- ── Tarjeta principal del pedido ──────────────────────────────── -->
+    <div class="card shadow-sm">
+      <div class="card-header pz-ch-main fw-bold fs-5">
+        <i class="bi bi-clipboard-plus"></i> Registrar Pedido
+      </div>
+      <div class="card-body">
+
+        <!-- Toda la pantalla usa UN solo form; los botones usan formaction -->
+        <form id="pedidoForm" method="POST" action="{{ url_for('pedidos.agregar') }}" novalidate>
+          {{ form.hidden_tag() }}
+
+          <!-- ── Fila 1: Datos del cliente ─────────────────────────── -->
+          <div class="row g-2 mb-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">{{ form.nombre.label.text }}</label>
+              {{ form.nombre(class="form-control", placeholder="Ej. Juan García") }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">{{ form.direccion.label.text }}</label>
+              {{ form.direccion(class="form-control", placeholder="Ej. Calle 5 #123") }}
+            </div>
+            <div class="col-md-2">
+              <label class="form-label fw-semibold">{{ form.telefono.label.text }}</label>
+              {{ form.telefono(class="form-control", placeholder="Ej. 4421234567") }}
+            </div>
+            <div class="col-md-2">
+              <label class="form-label fw-semibold">{{ form.fecha.label.text }}</label>
+              {{ form.fecha(class="form-control", id="fechaInput") }}
+            </div>
+          </div>
+
+          <hr class="my-2">
+
+          <!-- ── Fila 2: Selección de pizza ────────────────────────── -->
+          <div class="row g-3 align-items-start">
+
+            <!-- Tamaño (radio) -->
+            <div class="col-md-3">
+              <p class="fw-semibold mb-1">Tamaño</p>
+              {% for subfield in form.tamano %}
+                <div class="form-check">
+                  {{ subfield(class="form-check-input") }}
+                  <label class="form-check-label" for="{{ subfield.id }}">
+                    {{ subfield.label.text }}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+
+            <!-- Ingredientes (checkboxes) -->
+            <div class="col-md-4">
+              <p class="fw-semibold mb-1">Ingredientes</p>
+              {% for subfield in form.ingredientes %}
+                <div class="form-check">
+                  {{ subfield(class="form-check-input") }}
+                  <label class="form-check-label" for="{{ subfield.id }}">
+                    {{ subfield.label.text }}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+
+            <!-- Cantidad + botones -->
+            <div class="col-md-5 d-flex flex-column gap-3">
+              <div>
+                <label class="form-label fw-semibold">{{ form.cantidad.label.text }}</label>
+                {{ form.cantidad(class="form-control", style="width:100px") }}
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <!-- Agregar: submit al endpoint /agregar (action del form) -->
+                <button type="submit"
+                        class="btn btn-pz-add btn-sm px-3">
+                  <i class="bi bi-plus-lg"></i> Agregar
+                </button>
+
+                <!-- Terminar: submit al endpoint /terminar -->
+                <button type="submit"
+                        formaction="{{ url_for('pedidos.terminar') }}"
+                        class="btn btn-pz-finish btn-sm px-3"
+                        {% if not pizzas_temp %}disabled{% endif %}
+                        onclick="return confirm('¿Finalizar y guardar el pedido?')">
+                  <i class="bi bi-check-circle"></i> Terminar
+                </button>
+              </div>
+            </div>
+
+          </div>
+          <!-- /fila 2 -->
+
+        </form>
+        <!-- /pedidoForm -->
+
+        <!-- ── Tabla de detalle (pizzas en sesión) ────────────────── -->
+        <div class="mt-4">
+          <h6 class="fw-bold pz-section-title">
+            <i class="bi bi-table"></i> Detalle del pedido
+          </h6>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle text-center">
+              <thead class="pz-thead">
+                <tr>
+                  <th>#</th>
+                  <th>Tamaño</th>
+                  <th>Ingredientes</th>
+                  <th>Cant.</th>
+                  <th>Subtotal</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% if pizzas_temp %}
+                  {% for pizza in pizzas_temp %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td>{{ pizza.tamano }}</td>
+                      <td class="text-start">{{ pizza.ingredientes }}</td>
+                      <td>{{ pizza.cantidad }}</td>
+                      <td>${{ "%.2f"|format(pizza.subtotal) }}</td>
+                      <td>
+                        <!-- mini-form para quitar esta fila -->
+                        <form method="POST"
+                              action="{{ url_for('pedidos.quitar', index=loop.index0) }}"
+                              style="display:inline">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                          <button type="submit" class="btn btn-pz-remove btn-sm">
+                            <i class="bi bi-trash"></i> Quitar
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                  <tr class="pz-tfoot fw-bold">
+                    <td colspan="4" class="text-end">Total temporal:</td>
+                    <td>${{ "%.2f"|format(total_temp) }}</td>
+                    <td></td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td colspan="6" class="text-muted fst-italic">
+                      No hay pizzas agregadas aún.
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- /tabla -->
+
+      </div><!-- /card-body -->
+    </div><!-- /card -->
+
+  </div>
+  <!-- /columna izquierda -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COLUMNA DERECHA  (ventas del día)
+  ══════════════════════════════════════════════════════════════════════ -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header pz-ch-accent fw-bold">
+        <i class="bi bi-calendar-day"></i> Ventas del día
+        <small class="fw-normal ms-1 opacity-75">({{ fecha_panel }})</small>
+      </div>
+      <div class="card-body p-2">
+        {% if ventas_dia %}
+          <ul class="list-group list-group-flush mb-2">
+            {% for v in ventas_dia %}
+              <li class="list-group-item d-flex justify-content-between py-1">
+                <span class="fw-semibold">{{ v.nombre }}</span>
+                <span class="pz-amount fw-bold">${{ "%.2f"|format(v.total) }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="pz-alert-total py-2 mb-0 text-center fw-bold">
+            Ventas totales del día:
+            <span class="fs-5">${{ "%.2f"|format(total_dia) }}</span>
+          </div>
+        {% else %}
+          <p class="text-muted text-center mt-3 fst-italic">
+            Sin ventas registradas para la fecha seleccionada.
+          </p>
+        {% endif %}
+      </div>
+      <div class="card-footer text-end">
+        <a href="{{ url_for('ventas.ventas') }}" class="btn btn-pz-outline btn-sm">
+          <i class="bi bi-bar-chart"></i> Consultar todas las ventas
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- /columna derecha -->
+
+</div>
+<!-- /row -->
+{% endblock %}

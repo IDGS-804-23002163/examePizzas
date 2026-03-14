@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Pedido #{{ pedido.id_pedido }} – PizzaApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-8">
+
+    <div class="card shadow">
+      <div class="card-header pz-ch-main fw-bold fs-5">
+        <i class="bi bi-receipt"></i>
+        Detalle del Pedido &nbsp;#{{ pedido.id_pedido }}
+      </div>
+
+      <div class="card-body">
+
+        <div class="row mb-4 g-2">
+          <div class="col-sm-4">
+            <div class="p-2 pz-info-box rounded">
+              <small class="pz-label d-block">Cliente</small>
+              <strong>{{ pedido.cliente.nombre }}</strong>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-2 pz-info-box rounded">
+              <small class="pz-label d-block">Dirección</small>
+              <strong>{{ pedido.cliente.direccion }}</strong>
+            </div>
+          </div>
+          <div class="col-sm-2">
+            <div class="p-2 pz-info-box rounded">
+              <small class="pz-label d-block">Teléfono</small>
+              <strong>{{ pedido.cliente.telefono }}</strong>
+            </div>
+          </div>
+          <div class="col-sm-2">
+            <div class="p-2 pz-info-box rounded">
+              <small class="pz-label d-block">Fecha</small>
+              <strong>{{ pedido.fecha.strftime('%d/%m/%Y') }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de pizzas -->
+        <h6 class="fw-bold pz-section-title mb-2">
+          <i class="bi bi-list-ul"></i> Pizzas ordenadas
+        </h6>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle text-center">
+            <thead class="pz-thead">
+              <tr>
+                <th>#</th>
+                <th>Tamaño</th>
+                <th>Ingredientes</th>
+                <th>Precio unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for detalle in pedido.detalles %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ detalle.pizza.tamano }}</td>
+                  <td class="text-start">{{ detalle.pizza.ingredientes }}</td>
+                  <td>${{ "%.2f"|format(detalle.pizza.precio | float) }}</td>
+                  <td>{{ detalle.cantidad }}</td>
+                  <td class="fw-bold">${{ "%.2f"|format(detalle.subtotal | float) }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot>
+              <tr class="pz-tfoot fw-bold">
+                <td colspan="5" class="text-end fs-6">TOTAL</td>
+                <td class="fs-6">${{ "%.2f"|format(pedido.total | float) }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+      </div><!-- /card-body -->
+
+      <div class="card-footer text-end">
+        <a href="{{ url_for('pedidos.nuevo') }}" class="btn btn-pz-outline btn-sm">
+          <i class="bi bi-arrow-left"></i> Nuevo Pedido
+        </a>
+        <a href="{{ url_for('ventas.ventas') }}" class="btn btn-pz-outline btn-sm ms-2">
+          <i class="bi bi-bar-chart"></i> Ver Ventas
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

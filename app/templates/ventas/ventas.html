@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Consultar Ventas – PizzaApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4 g-3">
+  <div class="col-lg-10">
+
+    <!-- ── Tarjeta de filtros ──────────────────────────────────────── -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header pz-ch-accent fw-bold fs-5">
+        <i class="bi bi-funnel"></i> Filtros de Búsqueda de Ventas
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('ventas.ventas') }}" novalidate>
+          {{ form.hidden_tag() }}
+
+          <!-- Tipo de consulta -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Consultar por:</label>
+            <div class="d-flex gap-4">
+              {% for subfield in form.tipo_consulta %}
+                <div class="form-check">
+                  {{ subfield(class="form-check-input", id=subfield.id) }}
+                  <label class="form-check-label fw-semibold" for="{{ subfield.id }}">
+                    {{ subfield.label.text }}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Selector dinámico según tipo -->
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4" id="selectorDia">
+              <label class="form-label fw-semibold">{{ form.dia.label.text }}</label>
+              {{ form.dia(class="form-select") }}
+            </div>
+            <div class="col-md-4" id="selectorMes" style="display:none">
+              <label class="form-label fw-semibold">{{ form.mes.label.text }}</label>
+              {{ form.mes(class="form-select") }}
+            </div>
+            <div class="col-md-3">
+              <button type="submit" class="btn btn-pz-search w-100 fw-bold">
+                <i class="bi bi-search"></i> Buscar
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+    <!-- /filtros -->
+
+    <!-- ── Resultados ─────────────────────────────────────────────── -->
+    {% if buscado %}
+      <div class="card shadow-sm">
+        <div class="card-header pz-ch-dark fw-bold">
+          <i class="bi bi-table"></i> Resultados
+          {% if resultados %}
+            <span class="badge badge-pz ms-2">{{ resultados | length }} pedido(s)</span>
+          {% endif %}
+        </div>
+        <div class="card-body p-0">
+          {% if resultados %}
+            <div class="table-responsive">
+              <table class="table table-hover table-bordered align-middle mb-0 text-center">
+                <thead class="pz-thead">
+                  <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Teléfono</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in resultados %}
+                    <tr>
+                      <td>{{ r.id_pedido }}</td>
+                      <td class="text-start fw-semibold">{{ r.nombre }}</td>
+                      <td>{{ r.telefono }}</td>
+                      <td>{{ r.fecha.strftime('%d/%m/%Y') }}</td>
+                      <td class="fw-bold pz-amount">${{ "%.2f"|format(r.total) }}</td>
+                      <td>
+                        <a href="{{ url_for('pedidos.detalle', id_pedido=r.id_pedido) }}"
+                           class="btn btn-pz-outline btn-sm">
+                          <i class="bi bi-eye"></i> Ver
+                        </a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+                <tfoot>
+                  <tr class="pz-tfoot fw-bold">
+                    <td colspan="4" class="text-end fs-6">Ventas acumuladas:</td>
+                    <td class="fs-6 pz-amount">${{ "%.2f"|format(total_acumulado) }}</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          {% else %}
+            <div class="text-center py-5 text-muted">
+              <i class="bi bi-inbox fs-1"></i>
+              <p class="mt-2">No se encontraron ventas con ese filtro.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Mostrar/ocultar selector según tipo de consulta seleccionado
+  const radios = document.querySelectorAll('input[name="tipo_consulta"]');
+  const divDia = document.getElementById('selectorDia');
+  const divMes = document.getElementById('selectorMes');
+
+  function toggleSelectors() {
+    const val = document.querySelector('input[name="tipo_consulta"]:checked')?.value;
+    divDia.style.display = val === 'dia' ? '' : 'none';
+    divMes.style.display = val === 'mes' ? '' : 'none';
+  }
+
+  radios.forEach(r => r.addEventListener('change', toggleSelectors));
+  toggleSelectors(); // estado inicial
+</script>
+{% endblock %}

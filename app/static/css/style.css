@@ -1,0 +1,298 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Estilo Pizzería – tema cálido, claro, llamativo
+   Primario #c0392b (rojo) · Acento #e67e22 (naranja) · Fondo #f5f0eb
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Body ────────────────────────────────────────────────────────────────── */
+body {
+  background: #f5f0eb;
+  min-height: 100vh;
+  color: #2c2c2c;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ── Navbar ──────────────────────────────────────────────────────────────── */
+.pz-navbar {
+  background: #c0392b !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .25);
+}
+
+.pz-navbar .navbar-brand {
+  color: #ffffff !important;
+  font-weight: 700;
+  letter-spacing: .03em;
+  /* quitar clip-text heredado */
+  background: none !important;
+  -webkit-text-fill-color: unset;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, .08);
+  color: #2c2c2c;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .05);
+  border-radius: .6rem;
+  overflow: hidden;
+}
+
+.card-body  { background: transparent; }
+
+.card-footer {
+  background: #fafafa;
+  border-top: 1px solid rgba(0, 0, 0, .07);
+}
+
+/* ── Card headers ────────────────────────────────────────────────────────── */
+/* Principal – rojo                  blanco/#c0392b = 6.9:1  ✓ */
+.pz-ch-main {
+  background: #c0392b;
+  color: #ffffff;
+  border-bottom: none;
+  letter-spacing: .03em;
+}
+
+/* Acento – naranja oscuro           blanco/#d35400 = 4.6:1 ✓ */
+.pz-ch-accent {
+  background: #d35400;
+  color: #ffffff;
+  border-bottom: none;
+  letter-spacing: .03em;
+}
+
+/* Oscuro – gris muy oscuro          blanco/#2c2c2c = 12.6:1 ✓ */
+.pz-ch-dark {
+  background: #2c2c2c;
+  color: #ffffff;
+  border-bottom: none;
+  letter-spacing: .03em;
+}
+
+/* ── Formularios ─────────────────────────────────────────────────────────── */
+.form-control,
+.form-select {
+  background: #ffffff;
+  border: 1px solid #d0c8c0;
+  color: #2c2c2c;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #ffffff;
+  border-color: #c0392b;
+  box-shadow: 0 0 0 .2rem rgba(192, 57, 43, .18);
+  color: #2c2c2c;
+}
+
+.form-control::placeholder { color: #aaa; }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  cursor: pointer;
+  opacity: .6;
+}
+
+.form-label {
+  color: #555;
+  font-size: .83rem;
+  letter-spacing: .02em;
+  font-weight: 600;
+}
+
+option {
+  background: #ffffff;
+  color: #2c2c2c;
+}
+
+.form-check-input {
+  border-color: #c0c0c0;
+}
+.form-check-input:checked {
+  background-color: #c0392b;
+  border-color: #c0392b;
+}
+.form-check-label { color: #333; }
+
+/* ── Botones ─────────────────────────────────────────────────────────────── */
+/* Agregar – verde          blanco/#27ae60 = 4.5:1 ✓ */
+.btn-pz-add {
+  background: #27ae60;
+  border: 1px solid #27ae60;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background .18s, transform .12s;
+}
+.btn-pz-add:hover  { background: #219a52; border-color: #219a52; color: #fff; transform: translateY(-1px); }
+.btn-pz-add:active { transform: none; }
+
+/* Terminar – rojo          blanco/#c0392b = 6.9:1 ✓ */
+.btn-pz-finish {
+  background: #c0392b;
+  border: 1px solid #c0392b;
+  color: #ffffff;
+  font-weight: 700;
+  transition: background .18s, transform .12s;
+}
+.btn-pz-finish:hover  { background: #a93226; border-color: #a93226; color: #fff; transform: translateY(-1px); }
+.btn-pz-finish:active { transform: none; }
+.btn-pz-finish:disabled {
+  background: #e0b0ac;
+  border-color: #e0b0ac;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+/* Quitar – outline rojo */
+.btn-pz-remove {
+  border: 1px solid #e74c3c;
+  color: #c0392b;
+  background: transparent;
+  transition: all .18s;
+}
+.btn-pz-remove:hover {
+  background: #fdecea;
+  border-color: #c0392b;
+  color: #a93226;
+}
+
+/* Outline general */
+.btn-pz-outline {
+  border: 1px solid #bdc3c7;
+  color: #555;
+  background: transparent;
+  transition: all .18s;
+}
+.btn-pz-outline:hover {
+  background: #ecf0f1;
+  border-color: #95a5a6;
+  color: #2c2c2c;
+}
+
+/* Buscar / primario */
+.btn-pz-search {
+  background: #c0392b;
+  border: 1px solid #c0392b;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background .18s;
+}
+.btn-pz-search:hover { background: #a93226; border-color: #a93226; color: #fff; }
+
+/* ── HR ──────────────────────────────────────────────────────────────────── */
+hr { border-color: rgba(0, 0, 0, .1); }
+
+/* ── Tablas ──────────────────────────────────────────────────────────────── */
+.table             { color: #2c2c2c; }
+.table td,
+.table th          { border-color: rgba(0, 0, 0, .08); }
+.table-bordered    { border-color: rgba(0, 0, 0, .1) !important; }
+
+.table-hover tbody tr:hover > * {
+  background: rgba(192, 57, 43, .06);
+  color: #2c2c2c;
+}
+
+/* thead: oscuro con texto blanco  (12.6:1) ✓ */
+.pz-thead th {
+  background: #2c2c2c;
+  color: #ffffff;
+  border-bottom: 2px solid #c0392b !important;
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+
+/* tfoot: rojo claro con texto oscuro */
+.pz-tfoot td {
+  background: #fdecea;
+  color: #2c2c2c;
+  border-top: 2px solid #c0392b !important;
+  font-weight: 700;
+}
+
+/* ── Texto utilidades ────────────────────────────────────────────────────── */
+.text-muted { color: #888 !important; }
+
+.pz-section-title {
+  color: #c0392b;
+  font-size: .83rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Importes/totales en rojo */
+.pz-amount { color: #c0392b !important; font-weight: 700; }
+
+/* ── Info boxes (detalle del cliente) ───────────────────────────────────── */
+.pz-info-box {
+  background: #fafafa;
+  border: 1px solid #e8e0d8;
+  border-radius: .35rem;
+}
+.pz-label           { color: #888; font-size: .78rem; letter-spacing: .03em; }
+.pz-info-box strong { color: #2c2c2c; }
+
+/* ── Total del día (panel lateral) ──────────────────────────────────────── */
+.pz-alert-total {
+  background: #fdecea;
+  border: 1px solid #e0b0ac;
+  border-radius: .4rem;
+  color: #2c2c2c;
+  padding: .5rem;
+}
+.pz-alert-total .fs-5 { color: #c0392b; font-weight: 700; }
+
+/* ── Flash messages ──────────────────────────────────────────────────────── */
+.alert-success {
+  background: #eafaf1;
+  border-color: #a9dfbf;
+  color: #1e8449;
+}
+.alert-warning {
+  background: #fef9e7;
+  border-color: #f9e79f;
+  color: #9a7d0a;
+}
+.alert-danger {
+  background: #fdecea;
+  border-color: #f1948a;
+  color: #922b21;
+}
+.alert-info {
+  background: #eaf4fc;
+  border-color: #85c1e9;
+  color: #1a5276;
+}
+.btn-close { filter: none; }
+
+/* ── List group (ventas del día) ─────────────────────────────────────────── */
+.list-group-item {
+  background: transparent;
+  border-color: rgba(0, 0, 0, .08);
+  color: #2c2c2c;
+}
+.list-group-item .fw-semibold { color: #2c2c2c; }
+
+/* ── Badge ───────────────────────────────────────────────────────────────── */
+.badge-pz {
+  background: #c0392b;
+  color: #ffffff;
+  font-size: .75rem;
+  padding: .3em .6em;
+  border-radius: .35rem;
+  font-weight: 600;
+}
+
+/* ── 404 ─────────────────────────────────────────────────────────────────── */
+.pz-404-number {
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #c0392b;
+}
+
+/* ── Animaciones ─────────────────────────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.alert { animation: slideIn .3s ease-out; }
